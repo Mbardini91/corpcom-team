@@ -276,3 +276,11 @@ alter table public.adwaa_responses enable row level security;
 --            adwaa_guess_reveal(issue, answer) → {n, correct}                (anon, aggregate only)
 --            adwaa_norm_ar(text) — Arabic normalisation used for matching names
 -- adwaa_track now also accepts event types: photo, video, archive
+
+-- «كلماتها» greetings board (أضواؤها 2026+) — applied via Supabase MCP migration
+-- table: adwaa_wishes(id, issue_id, visitor, name, message, color, hidden, created_at)
+-- functions: adwaa_wish_add(issue, visitor, name, message, color) → {ok|error: too_fast|too_many}  (anon, rate-limited)
+--            adwaa_wishes_list(issue, limit) → visible notes only                              (anon)
+--            adwaa_wishes_admin(issue) → all notes incl. hidden                                (members)
+--            adwaa_wish_hide(id, hidden)                                                       (members)
+-- UI: Stats → Magazine (أضواؤها) → «تهاني كلماتها» panel with hide/show buttons

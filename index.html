@@ -2816,6 +2816,11 @@ function awStats({kpi,hbars,monthly,inY,ylabel,pct}){
     h+=`<div class="panel"><h3>تقييم العدد</h3><div class="cap">${rn?`متوسط <b class="num">${ravg.toFixed(1)}</b> من 5 · <span class="num">${rn}</span> تقييم`:"ما في تقييمات بعد"} · يظهر للقارئ عند آخر صفحة</div>${rn?hbars(dist,5,"تقييم",rn):""}</div>`;
     const cm=(R.comments||[]).slice(0,12);
     if(cm.length)h+=`<div class="panel wide" style="min-width:0"><h3>ملاحظات القرّاء</h3><div class="cap">مع التقييم · الأحدث أولًا</div>${cm.map(c=>`<div style="padding:10px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))"><b style="color:#d9a21b">${"★".repeat(c.score||0)}</b> <span>${esc(c.text)}</span> <small class="muted num">${esc(String(c.at||"").slice(0,10))}</small></div>`).join("")}</div>`;
+    // «كلماتها»: تهاني القرّاء على لوحة أضواؤها — إخفاء/إظهار أي تهنئة
+    if(!S.awW||S.awW.key!==rkey){if(S.awWL!==rkey&&window.lmraAdwaa&&window.lmraAdwaa.wishes){S.awWL=rkey;window.lmraAdwaa.wishes(rIss).then(w=>{S.awWL=null;S.awW={key:rkey,d:w};if(S.view==="stats"&&isAWsec(S.ss))render()},()=>{S.awWL=null;S.awW={key:rkey,d:[]}})}}
+    const WS=S.awW&&S.awW.key===rkey?(S.awW.d||[]).filter(w=>!rIss||w.issue===rIss):[];
+    if(WS.length){const vis=WS.filter(w=>!w.hidden).length;
+      h+=`<div class="panel wide" style="min-width:0"><h3>تهاني «كلماتها»</h3><div class="cap"><span class="num">${vis}</span> ظاهرة على اللوحة${WS.length>vis?` · <span class="num">${WS.length-vis}</span> مخفية`:""} · الأحدث أولًا · أخفِ أي تهنئة غير مناسبة</div>${WS.slice(0,60).map(w=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08));${w.hidden?"opacity:.45":""}"><div style="flex:1;min-width:0"><span>${esc(w.message)}</span><br><small class="muted">— ${esc(w.name)} · <span class="num">${esc(String(w.at||"").slice(0,10))}</span>${multi?` · ${esc(w.issue)}`:""}</small></div><button type="button" class="ghost-btn" data-awwish="${w.id}" data-h="${w.hidden?0:1}">${w.hidden?"إظهار":"إخفاء"}</button></div>`).join("")}</div>`;}
   }
   h+=`<div class="panel"><h3>تفاعلات أخرى</h3><div class="cap">${esc(ylabel)}</div><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0"><div class="kpi"><span class="k">فتح لعبة «رحلة القيم» من المجلة</span><span class="v num">${T.games||0}</span></div><div class="kpi"><span class="k">ضغط على روابط خارجية</span><span class="v num">${T.links||0}</span></div><div class="kpi"><span class="k">ثبّتوا المجلة على الجهاز</span><span class="v num">${T.installs||0}</span></div><div class="kpi"><span class="k">زيارات اكتفت بالغلاف</span><span class="v num">${pct(T.bounced||0,ses)}<small>%</small></span></div></div></div>`;
   return h+`</div>`;
@@ -4777,6 +4782,6 @@ initChrome();routeFromHash();render();
   if(!S.canWrite)banner("لديك صلاحية العرض فقط. لإضافة الإجازات والمهام تواصل مع مسؤول المنصة.");
 })();
 })();
-</script>
+/* awwish-click */document.addEventListener("click",async e=>{const b=e.target.closest("[data-awwish]");if(!b||!window.lmraAdwaa)return;b.disabled=true;try{await window.lmraAdwaa.wishHide(+b.dataset.awwish,b.dataset.h==="1");const w=(S.awW&&S.awW.d||[]).find(x=>x.id===+b.dataset.awwish);if(w)w.hidden=b.dataset.h==="1";render()}catch(err){b.disabled=false;alert("تعذّر التحديث")}});</script>
 </body>
 </html>

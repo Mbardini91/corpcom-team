@@ -278,6 +278,14 @@
         const { data, error } = await sb.rpc("adwaa_stats", args);
         if (error) throw mapErr(error); return data;
       },
+      async wishes(issue) {      // «كلماتها» greetings incl. hidden ones (team members only)
+        const { data, error } = await sb.rpc("adwaa_wishes_admin", { p_issue: issue || null });
+        if (error) throw mapErr(error); return data || [];
+      },
+      async wishHide(id, hidden) {
+        const { error } = await sb.rpc("adwaa_wish_hide", { p_id: id, p_hidden: !!hidden });
+        if (error) throw mapErr(error);
+      },
       async responses(issue) {   // guess-the-colleague answers + ratings (team members only)
         const { data, error } = await sb.rpc("adwaa_responses_list", { p_issue: issue || null });
         if (error) throw mapErr(error); return data;
