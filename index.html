@@ -198,8 +198,9 @@ table.lsum-t{min-width:0;width:100%;border-collapse:separate;border-spacing:0;fo
 .tl-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14px}.tl-go svg{width:16px;height:16px}
 .tl-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.tl-t{display:flex;align-items:center;gap:8px;margin:0;font-size:20px;flex:1}.tl-t svg{width:20px;height:20px;color:var(--accent)}
 .tl-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f3f4f6;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.tl-frame iframe{display:block;width:100%;height:calc(100vh - 230px);min-height:640px;border:0}
-@media (max-width:760px){.tl-frame iframe{height:calc(100vh - 190px);min-height:520px}}
+.tl-frame iframe{display:block;width:100%;height:900px;border:0;overflow:hidden}
+#view-tools{padding-bottom:110px}
+
 .seg.aw-ser{margin:0 0 16px;padding:4px}.seg.aw-ser button{min-width:120px;font-size:15px;font-weight:700;padding:9px 22px}
 .mx{padding:14px;overflow:hidden}.mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
 table.mx-t{min-width:0;width:max-content;max-width:none;border-collapse:separate;border-spacing:0;font-size:13px;table-layout:auto}
@@ -2648,8 +2649,10 @@ function bdClose(){window.__bdClose&&__bdClose()}
 
 /* ---------- الأدوات ---------- */
 const TOOLS=[{k:"templates",n:"مولّد القوالب",d:"قوالب منشورات الهيئة جاهزة: أضف الصورة والنص، واحفظها PNG أو مجموعة شرائح ZIP. يعمل بالكامل داخل المتصفح.",u:"tools/templates/",ic:"img",tag:"تصميم"}];
+function tlFit(fr){if(!fr)return;const fit=()=>{try{const d=fr.contentDocument;if(!d||!d.body)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h&&Math.abs(fr.offsetHeight-h)>2)fr.style.height=h+"px"}catch(e){}};
+  fr.addEventListener("load",()=>{fit();try{const d=fr.contentDocument;const ro=new ResizeObserver(fit);ro.observe(d.body);d.querySelectorAll("img").forEach(i=>i.addEventListener("load",fit));fr.contentWindow.addEventListener("resize",fit)}catch(e){}setTimeout(fit,400);setTimeout(fit,1500)});addEventListener("resize",fit)}
 function renderTools(){const el=$("view-tools");const t=TOOLS.find(x=>x.k===S.tool);
-  if(t){el.innerHTML=`<div class="tl-bar"><button class="btn" type="button" data-act="tool-open" data-v="">${ic("chevR")}كل الأدوات</button><h2 class="tl-t">${ic(t.ic)}${esc(t.n)}</h2><a class="btn" href="${t.u}" target="_blank" rel="noopener">${ic("ext")}فتح في نافذة مستقلة</a></div><div class="tl-frame"><iframe src="${t.u}" title="${esc(t.n)}" loading="eager" allow="clipboard-write; web-share"></iframe></div>`;return}
+  if(t){el.innerHTML=`<div class="tl-bar"><button class="btn" type="button" data-act="tool-open" data-v="">${ic("chevR")}كل الأدوات</button><h2 class="tl-t">${ic(t.ic)}${esc(t.n)}</h2><a class="btn" href="${t.u}" target="_blank" rel="noopener">${ic("ext")}فتح في نافذة مستقلة</a></div><div class="tl-frame"><iframe src="${t.u}" title="${esc(t.n)}" loading="eager" allow="clipboard-write; web-share" scrolling="no"></iframe></div>`;tlFit(el.querySelector(".tl-frame iframe"));return}
   el.innerHTML=`<div class="view-h"><h2>الأدوات</h2><span class="muted">أدوات جاهزة لعمل الفريق اليومي</span></div><div class="tl-grid">${TOOLS.map(x=>`<button type="button" class="tl-card" data-act="tool-open" data-v="${x.k}"><span class="tl-ic">${ic(x.ic)}</span><span class="tl-tag">${esc(x.tag)}</span><b>${esc(x.n)}</b><span class="tl-d">${esc(x.d)}</span><span class="tl-go">فتح الأداة ${ic("chevL")}</span></button>`).join("")}</div>`}
 
 function renderHome(){

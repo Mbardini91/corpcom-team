@@ -653,20 +653,25 @@ function baseName(){
   return (t || 'lmra').replace(/[\/:*?"<>|]/g,'');
 }
 function renderBlob(N, slideIdx){
-  return new Promise(res => {
+  return new Promise((res, rej) => {
     const c = document.createElement('canvas'); c.width = N; c.height = N;
     const go = () => render(c.getContext('2d'), N / W, false);
     if (slideIdx != null) withSlide(slideIdx, go); else go();
-    c.toBlob(res, 'image/png');
+    c.toBlob(b => { if (b) res(b); else rej(Object.assign(new Error('size'), { code: 'size' })); }, 'image/png');
   });
 }
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 async function saveBlob(b, name){
   if (dl) { await dl.save({ filename: name, data: b }); return; }
+  if (IOS && navigator.canShare) {
+    const f = new File([b], name, { type: b.type || 'application/octet-stream' });
+    if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch(e) { if (e && e.name === 'AbortError') throw Object.assign(new Error('declined'), { code: 'declined' }); } }
+  }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
-function saveErr(err){ $('saveMsg').textContent = (err && err.code === 'declined') ? 'تم إلغاء الحفظ' : 'تعذّر الحفظ هنا'; }
+function saveErr(err){ $('saveMsg').textContent = (err && err.code === 'declined') ? 'تم إلغاء الحفظ' : (err && err.code === 'size') ? 'الدقة كبيرة على هذا الجهاز — اختر 2160 × 2160 وحاول مرة ثانية' : 'تعذّر الحفظ هنا'; }
 $('save').onclick = async () => {
   const msg = $('saveMsg'); msg.textContent = '';
   const N = parseInt($('res').value, 10), news = tplKey === 'news';
@@ -707,7 +712,8 @@ async function renderAll(){
 $('saveZip').onclick = async () => {
   const msg = $('saveMsg');
   if (!slides.some(s => s.img)) { msg.textContent = 'أضف صوراً أولاً'; return; }
-  const items = await renderAll(), files = [];
+  let items; try { items = await renderAll(); } catch(err){ draw(); saveErr(err); return; }
+  const files = [];
   for (const it of items) files.push({ name: it.name, data: new Uint8Array(await it.blob.arrayBuffer()) });
   try { await saveBlob(makeZip(files), baseName() + '.zip'); msg.textContent = '✓ تم حفظ ' + files.length + ' شريحة في ملف ZIP'; } catch(err){ saveErr(err); }
 };
@@ -716,7 +722,7 @@ try { const t = new File([new Uint8Array([1])], 't.png', { type:'image/png' }); 
 $('saveShare').onclick = async () => {
   const msg = $('saveMsg');
   if (!slides.some(s => s.img)) { msg.textContent = 'أضف صوراً أولاً'; return; }
-  const items = await renderAll();
+  let items; try { items = await renderAll(); } catch(err){ draw(); saveErr(err); return; }
   const files = items.map(it => new File([it.blob], baseName() + '_' + it.name.slice(6), { type:'image/png' }));
   try { await navigator.share({ files }); msg.textContent = '✓ تم'; }
   catch(err){ msg.textContent = (err && err.name === 'AbortError') ? 'تم الإلغاء' : 'المشاركة غير متاحة هنا، استخدم حفظ ZIP'; }
