@@ -188,6 +188,18 @@ table.lsum-t{min-width:0;width:100%;border-collapse:separate;border-spacing:0;fo
 .lvp-i{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)}.lvp-i:last-child{border-bottom:0}
 .lvp-i .sw{width:10px;height:10px;border-radius:3px}.lvp-i .t{font-weight:600}.lvp-i .s{font-size:13px;color:var(--mute)}.lvp-i .s.n{margin-top:2px}
 .lt-leg{margin-top:-8px}
+#view-tools .view-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px}#view-tools .view-h h2{margin:0}
+.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.tl-card{font:inherit;color:inherit;text-align:start;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.tl-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:0 14px 34px -16px rgba(23,50,90,.35)}
+.tl-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tl-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink)}.tl-ic svg{width:22px;height:22px}
+.tl-tag{font-size:12px;color:var(--mute);margin-top:6px}.tl-card b{font-size:18px}.tl-d{font-size:14px;color:var(--mute);line-height:1.7}
+.tl-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14px}.tl-go svg{width:16px;height:16px}
+.tl-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.tl-t{display:flex;align-items:center;gap:8px;margin:0;font-size:20px;flex:1}.tl-t svg{width:20px;height:20px;color:var(--accent)}
+.tl-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f3f4f6;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.tl-frame iframe{display:block;width:100%;height:calc(100vh - 230px);min-height:640px;border:0}
+@media (max-width:760px){.tl-frame iframe{height:calc(100vh - 190px);min-height:520px}}
 .seg.aw-ser{margin:0 0 16px;padding:4px}.seg.aw-ser button{min-width:120px;font-size:15px;font-weight:700;padding:9px 22px}
 .mx{padding:14px;overflow:hidden}.mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
 table.mx-t{min-width:0;width:max-content;max-width:none;border-collapse:separate;border-spacing:0;font-size:13px;table-layout:auto}
@@ -1711,7 +1723,7 @@ const I18N_DICT={"مشاركة":"Share","مشاركة المهمة":"Share task"
 "الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday",
 "يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December",
 /* tasks */
-"تصميم":"Design","إنتاج فيديو":"Video production","تصوير":"Photography","الأخبار":"News","استمارات":"Forms","برقيات":"Telegrams","البرقيات":"Telegrams","برقية":"telegram","اسم المرسل":"Sender","نوع البرقية":"Telegram type","المناسبة":"Occasion","داخلية (البريد الإلكتروني)":"Internal (email)","خارجية (TLG)":"External (TLG)","حسب المناسبة":"By occasion","داخلية وخارجية":"Internal & external","حسب المرسل":"By sender","أحدث البرقيات":"Latest telegrams","آخر البرقيات":"Recent telegrams","البرقيات الخارجية":"External telegrams","تدفّق البرقيات":"Telegram flow","أكثر مرسل":"Top sender","مناسبات مختلفة":"Distinct occasions","البرقيات حسب الشهر":"Telegrams by month",
+"تصميم":"Design","إنتاج فيديو":"Video production","تصوير":"Photography","الأخبار":"News","استمارات":"Forms","الأدوات":"Tools","مولّد القوالب":"Template generator","كل الأدوات":"All tools","فتح الأداة":"Open tool","فتح في نافذة مستقلة":"Open in new window","أدوات جاهزة لعمل الفريق اليومي":"Ready-made tools for the team's daily work","تصميم":"Design","برقيات":"Telegrams","البرقيات":"Telegrams","برقية":"telegram","اسم المرسل":"Sender","نوع البرقية":"Telegram type","المناسبة":"Occasion","داخلية (البريد الإلكتروني)":"Internal (email)","خارجية (TLG)":"External (TLG)","حسب المناسبة":"By occasion","داخلية وخارجية":"Internal & external","حسب المرسل":"By sender","أحدث البرقيات":"Latest telegrams","آخر البرقيات":"Recent telegrams","البرقيات الخارجية":"External telegrams","تدفّق البرقيات":"Telegram flow","أكثر مرسل":"Top sender","مناسبات مختلفة":"Distinct occasions","البرقيات حسب الشهر":"Telegrams by month",
 "لم يبدأ":"Not started","قيد التنفيذ":"In progress","بانتظار المراجعة":"Awaiting review","معلق":"On hold","مكتمل":"Completed","متوقف":"Stopped",
 "تم استلام الطلب، ولكن لم يتم العمل بعد":"Request received, work not started yet","جاري العمل على التصميم/ التطوير":"Design / development in progress","قيد المراجعة والاعتماد من قبل المسؤولين/ المعنيين":"Under review and approval by the responsible parties","متوقف أو تم تأجيله مؤقتًا بسبب عوامل":"Paused or temporarily postponed due to external factors","تم الانتهاء من الطلب والموافقة عليه وتسليمه":"Request completed, approved and delivered","متوقف نهائيًا أو تم إلغاءه بشكل غير محدد":"Permanently stopped or cancelled",
 "½ - 1 يوم عمل":"½ – 1 working day","2 - 4 أيام عمل":"2 – 4 working days","1 - 2 أسبوع عمل":"1 – 2 working weeks","3 - 4 أسابيع عمل":"3 – 4 working weeks","2 - 3 أشهر عمل":"2 – 3 working months",
@@ -1815,6 +1827,7 @@ function setLang(l){try{localStorage.setItem("lmra-lang",l)}catch(_){}location.r
       <button class="tab" role="tab" id="tab-tasks" data-act="tab" data-v="tasks" type="button">المهام</button>
       <button class="tab" role="tab" id="tab-stats" data-act="tab" data-v="stats" type="button">الإحصائيات</button>
       <button class="tab" role="tab" id="tab-monitor" data-act="tab" data-v="monitor" type="button">الرصد الإعلامي</button>
+      <button class="tab" role="tab" id="tab-tools" data-act="tab" data-v="tools" type="button">الأدوات</button>
     </nav>
   </div>
 </header>
@@ -1828,6 +1841,7 @@ function setLang(l){try{localStorage.setItem("lmra-lang",l)}catch(_){}location.r
   <section id="view-tasks" hidden></section>
   <section id="view-stats" hidden></section>
   <section id="view-monitor" hidden></section>
+  <section id="view-tools" hidden></section>
   <div id="tip" class="tip" role="tooltip" hidden></div>
 </main>
 
@@ -2132,16 +2146,16 @@ function banner(msg,isErr){const b=$("banner");b.textContent=msg||"";b.className
 function render(){
   if(S.dailyOpen)try{refreshDaily()}catch(e){}
   document.body.classList.toggle("ro",!S.canWrite);
-  for(const v of ["home","calendar","tasks","stats","monitor"]){$("view-"+v).hidden=S.view!==v;$("tab-"+v).setAttribute("aria-selected",String(S.view===v))}
+  for(const v of ["home","calendar","tasks","stats","monitor","tools"]){$("view-"+v).hidden=S.view!==v;$("tab-"+v).setAttribute("aria-selected",String(S.view===v))}
   document.querySelectorAll(".bnav [data-v],.dock [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===S.view?"page":"false"));
-  if(S.view==="home")renderHome();else if(S.view==="calendar")renderCalendar();else if(S.view==="stats")renderStats();else if(S.view==="monitor")renderMonitor();else renderTasks();
+  if(S.view==="home")renderHome();else if(S.view==="calendar")renderCalendar();else if(S.view==="stats")renderStats();else if(S.view==="monitor")renderMonitor();else if(S.view==="tools")renderTools();else renderTasks();
   labelTables();
   try{gAuto()}catch(e){}
 }
 // تسميات الأعمدة لكل خلية — تُستخدم في عرض البطاقات على الجوال والتابلت
 function labelTables(){document.querySelectorAll("table.ttbl,table.mtbl,table.scant").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(th=>th.textContent.trim());
   t.querySelectorAll("tbody tr").forEach(tr=>{const tds=tr.children;if(tds.length!==hs.length)return;[...tds].forEach((td,i)=>{if(hs[i])td.dataset.l=hs[i]})})})}
-const TAB_IC={home:"home",calendar:"cal",tasks:"list",monitor:"news",stats:"chart"},TAB_SHORT={home:"الرئيسية",calendar:"التقويم",tasks:"المهام",monitor:"الرصد",stats:"الإحصائيات"};
+const TAB_IC={home:"home",calendar:"cal",tasks:"list",monitor:"news",stats:"chart",tools:"tool"},TAB_SHORT={home:"الرئيسية",calendar:"التقويم",tasks:"المهام",monitor:"الرصد",stats:"الإحصائيات",tools:"الأدوات"};
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");if(a)return a;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
 const GA_PRE=[["شفاف",{blur:8,op:.14,sat:1.1,edge:.8}],["مثلّج",{blur:20,op:.40,sat:1.7,edge:.6}],["صلب",{blur:32,op:.86,sat:1,edge:.35}]];
 const GA_TINTS=[["","بدون"],["#ddd6ca","رملي"],["#17325a","كحلي"],["#de2827","أحمر"],["#a8741c","ذهبي"]];
@@ -2168,7 +2182,7 @@ function paintTheme(){const d=themeNow()==="dark";const b=$("theme-btn");if(b){b
 function initChrome(){document.querySelectorAll(".tabs .tab").forEach(t=>{if(!t.querySelector(".ic"))t.insertAdjacentHTML("afterbegin",ic(TAB_IC[t.dataset.v]))});
   const mb=document.querySelector(".mmenu");if(mb)mb.innerHTML=ic("menu");
   if(!document.querySelector(".dock")){const n=document.createElement("nav");n.className="dock";n.setAttribute("aria-label","التنقل");
-    n.innerHTML='<div class="dock-in">'+["home","calendar","tasks","stats","monitor"].map(v=>`<button type="button" class="di" data-act="dock" data-v="${v}" aria-label="${TAB_SHORT[v]}">${ic(TAB_IC[v])}<span class="dl">${TAB_SHORT[v]}</span></button>`).join("")+'</div>';document.body.appendChild(n);
+    n.innerHTML='<div class="dock-in">'+["home","calendar","tasks","stats","monitor","tools"].map(v=>`<button type="button" class="di" data-act="dock" data-v="${v}" aria-label="${TAB_SHORT[v]}">${ic(TAB_IC[v])}<span class="dl">${TAB_SHORT[v]}</span></button>`).join("")+'</div>';document.body.appendChild(n);
     const di=n.firstChild;let raf=0,mx=0;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&matchMedia("(pointer:fine)").matches)addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;if(!raf)raf=requestAnimationFrame(()=>{raf=0;di.style.setProperty("--ry",(mx*10).toFixed(2)+"deg")})},{passive:true})}
   paintTheme();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintTheme)}catch(e){}
   if(innerWidth<760&&!location.hash.includes("calendar"))S.calMode="month"}
@@ -2631,6 +2645,12 @@ function bdShow(){if(document.querySelector(".bdx"))return;
   st.querySelector(".bdx-x").addEventListener("click",close);st.querySelector(".bx-thx").addEventListener("click",close);
   window.__bdClose=close}
 function bdClose(){window.__bdClose&&__bdClose()}
+
+/* ---------- الأدوات ---------- */
+const TOOLS=[{k:"templates",n:"مولّد القوالب",d:"قوالب منشورات الهيئة جاهزة: أضف الصورة والنص، واحفظها PNG أو مجموعة شرائح ZIP. يعمل بالكامل داخل المتصفح.",u:"tools/templates/",ic:"img",tag:"تصميم"}];
+function renderTools(){const el=$("view-tools");const t=TOOLS.find(x=>x.k===S.tool);
+  if(t){el.innerHTML=`<div class="tl-bar"><button class="btn" type="button" data-act="tool-open" data-v="">${ic("chevR")}كل الأدوات</button><h2 class="tl-t">${ic(t.ic)}${esc(t.n)}</h2><a class="btn" href="${t.u}" target="_blank" rel="noopener">${ic("ext")}فتح في نافذة مستقلة</a></div><div class="tl-frame"><iframe src="${t.u}" title="${esc(t.n)}" loading="eager" allow="clipboard-write; web-share"></iframe></div>`;return}
+  el.innerHTML=`<div class="view-h"><h2>الأدوات</h2><span class="muted">أدوات جاهزة لعمل الفريق اليومي</span></div><div class="tl-grid">${TOOLS.map(x=>`<button type="button" class="tl-card" data-act="tool-open" data-v="${x.k}"><span class="tl-ic">${ic(x.ic)}</span><span class="tl-tag">${esc(x.tag)}</span><b>${esc(x.n)}</b><span class="tl-d">${esc(x.d)}</span><span class="tl-go">فتح الأداة ${ic("chevL")}</span></button>`).join("")}</div>`}
 
 function renderHome(){
   const el=$("view-home");const bh=bhNow();const td=bh.date;
@@ -4020,7 +4040,7 @@ async function makeDocx(D){
 
 
 /* ===== أيقونات ومستوى الخبر ===== */
-const IC={mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',paper:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',lnk:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',net:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',chevR:'<path d="m9 18 6-6-6-6"/>',chevL:'<path d="m15 18-6-6 6-6"/>',chevsR:'<path d="m7 18 6-6-6-6"/><path d="M17 6v12"/>',chevsL:'<path d="m17 18-6-6 6-6"/><path d="M7 6v12"/>',up:'<path d="m18 15-6-6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',filter:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',cols:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',xc:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',arrow:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',report:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+const IC={tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 1-5-5L3 8l3-3 3 3 1.3-1.3a4 4 0 0 1 4.4-.4"/><path d="m3 21 6-6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',paper:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',lnk:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',net:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',chevR:'<path d="m9 18 6-6-6-6"/>',chevL:'<path d="m15 18-6-6 6-6"/>',chevsR:'<path d="m7 18 6-6-6-6"/><path d="M17 6v12"/>',chevsL:'<path d="m17 18-6-6 6-6"/><path d="M7 6v12"/>',up:'<path d="m18 15-6-6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',filter:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',cols:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',xc:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',arrow:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',report:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',plus:'<path d="M12 5v14M5 12h14"/>',
  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',check:'<path d="m5 12 5 5L20 7"/>',
  news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',social:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
@@ -4556,7 +4576,7 @@ document.addEventListener("click",async e=>{
   const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act,v=a.dataset.v;
   switch(act){
     case "dock":if(!$("rpt").hidden)closeReport();
-    case "tab":{const m=document.querySelector(".mast.menu-open");if(m)m.classList.remove("menu-open")}if(v==="home"&&S.view!=="home")pickQuote();S.view=v;location.hash=v;render();window.scrollTo(0,0);break;
+    case "tab":{const m=document.querySelector(".mast.menu-open");if(m)m.classList.remove("menu-open")}if(v==="home"&&S.view!=="home")pickQuote();if(v==="tools")S.tool=null;S.view=v;location.hash=v;render();window.scrollTo(0,0);break;
     case "cal-mode":if(v==="week"){const ref=(S.calMode==="month"&&!TODAY.startsWith(S.year+"-"+pad(S.month)))?iso(S.year,S.month,1):TODAY;S.wk=weekStart(ref)}else if(v==="month"&&S.calMode==="week"&&S.wk){const p=parts(addDays(S.wk,3));S.year=p.y;S.month=p.m}S.calMode=v;render();break;
     case "cal-prev":if(S.calMode==="week"){S.wk=addDays(S.wk,-7);const p=parts(addDays(S.wk,3));S.year=p.y;S.month=p.m}else if(S.calMode==="year")S.year--;else{S.month--;if(S.month<1){S.month=12;S.year--}}render();break;
     case "cal-next":if(S.calMode==="week"){S.wk=addDays(S.wk,7);const p=parts(addDays(S.wk,3));S.year=p.y;S.month=p.m}else if(S.calMode==="year")S.year++;else{S.month++;if(S.month>12){S.month=1;S.year++}}render();break;
@@ -4585,6 +4605,7 @@ document.addEventListener("click",async e=>{
     case "sb-rng":S.sbR=v;render();break;
     case "sb-g":S.sbG=v;render();break;
     case "sb-card":{const b=a.closest(".sb");if(b&&a.dataset.front!=="1")sbStackLayout(b,+a.dataset.i);break}
+    case "tool-open":S.tool=v||null;location.hash=v?"tools/"+v:"tools";render();window.scrollTo(0,0);break;
     case "aw-ser":S.awS=v;S.aw=null;render();break;
     case "aw-issue":S.aiM=S.aiM||{};S.aiM[awSer()]=v;S.aw=null;render();break;
     case "aw-qr":{const u=AW_URL+"?via=qr";const done=ok=>{a.innerHTML=ic(ok?"check":"close")+(ok?"تم النسخ":"تعذّر النسخ");setTimeout(()=>{a.innerHTML=ic("dup")+"نسخ رابط QR"},1800);if(!ok)prompt("انسخ الرابط:",u)};try{navigator.clipboard.writeText(u).then(()=>done(true),()=>done(false))}catch(err){done(false)}break}
@@ -4744,7 +4765,7 @@ function copyTSV(btn){
 }
 
 /* ---------- boot ---------- */
-function routeFromHash(){const h=location.hash.replace("#","");if(["home","tasks","calendar","stats","monitor"].includes(h))S.view=h;
+function routeFromHash(){const h0=location.hash.replace("#",""),h=h0.split("/")[0];if(["home","tasks","calendar","stats","monitor","tools"].includes(h))S.view=h;if(h==="tools")S.tool=h0.split("/")[1]||null;
   const m=h.match(/^task=(.+)$/);if(m){S.view="tasks";S.tOpen=true;S._openTaskId=decodeURIComponent(m[1])}}
 function openPendingTask(){const id=S._openTaskId;if(!id||!(S.ready.tasks||S.tasks.some(x=>x.id===id)))return;S._openTaskId=null;const t=S.tasks.find(x=>x.id===id);
   try{history.replaceState(null,"","#tasks")}catch(_){}
@@ -4781,7 +4802,8 @@ initChrome();routeFromHash();render();
   db.doc("settings/team").onSnapshot(d=>{if(d.exists){const v=d.data();S.settings={members:(v.members&&v.members.length)?v.members:FALLBACK_MEMBERS,departments:v.departments||[]};render()}},()=>{});
   if(!S.canWrite)banner("لديك صلاحية العرض فقط. لإضافة الإجازات والمهام تواصل مع مسؤول المنصة.");
 })();
+/* awwish-click */document.addEventListener("click",async e=>{const b=e.target.closest("[data-awwish]");if(!b||!window.lmraAdwaa)return;b.disabled=true;try{await window.lmraAdwaa.wishHide(+b.dataset.awwish,b.dataset.h==="1");const w=(S.awW&&S.awW.d||[]).find(x=>x.id===+b.dataset.awwish);if(w)w.hidden=b.dataset.h==="1";render()}catch(err){b.disabled=false;alert("تعذّر التحديث")}});
 })();
-/* awwish-click */document.addEventListener("click",async e=>{const b=e.target.closest("[data-awwish]");if(!b||!window.lmraAdwaa)return;b.disabled=true;try{await window.lmraAdwaa.wishHide(+b.dataset.awwish,b.dataset.h==="1");const w=(S.awW&&S.awW.d||[]).find(x=>x.id===+b.dataset.awwish);if(w)w.hidden=b.dataset.h==="1";render()}catch(err){b.disabled=false;alert("تعذّر التحديث")}});</script>
+</script>
 </body>
 </html>
