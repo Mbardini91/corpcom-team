@@ -235,6 +235,8 @@ const store = {
   del(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
 let tplKey = TEMPLATES[store.get('lmraTpl')] ? store.get('lmraTpl') : 'news';
+const ONE_TPL = (() => { try { const q = new URLSearchParams(location.search).get('t'); return TEMPLATES[q] ? q : null; } catch(e){ return null; } })();
+if (ONE_TPL) tplKey = ONE_TPL;
 const OFF = {}; for (const k in TEMPLATES) OFF[k] = {};
 let locked = true;
 let hitBoxes = [];
@@ -634,6 +636,7 @@ for (const k in TEMPLATES) {
   b.onclick = () => { tplKey = k; store.set('lmraTpl', k); showTemplate(); };
   tplBox.appendChild(b);
 }
+if (ONE_TPL) { tplBox.hidden = true; try { document.title = TEMPLATES[ONE_TPL].name + ' – ' + document.title; } catch(e){} }
 
 function updateLockUI(){
   const b = $('lockText'), moved = Object.values(OFF[tplKey]).some(o => o.dx || o.dy);

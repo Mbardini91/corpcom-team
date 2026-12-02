@@ -1724,7 +1724,7 @@ const I18N_DICT={"مشاركة":"Share","مشاركة المهمة":"Share task"
 "الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday",
 "يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December",
 /* tasks */
-"تصميم":"Design","إنتاج فيديو":"Video production","تصوير":"Photography","الأخبار":"News","استمارات":"Forms","الأدوات":"Tools","مولّد القوالب":"Template generator","كل الأدوات":"All tools","فتح الأداة":"Open tool","فتح في نافذة مستقلة":"Open in new window","أدوات جاهزة لعمل الفريق اليومي":"Ready-made tools for the team's daily work","تصميم":"Design","برقيات":"Telegrams","البرقيات":"Telegrams","برقية":"telegram","اسم المرسل":"Sender","نوع البرقية":"Telegram type","المناسبة":"Occasion","داخلية (البريد الإلكتروني)":"Internal (email)","خارجية (TLG)":"External (TLG)","حسب المناسبة":"By occasion","داخلية وخارجية":"Internal & external","حسب المرسل":"By sender","أحدث البرقيات":"Latest telegrams","آخر البرقيات":"Recent telegrams","البرقيات الخارجية":"External telegrams","تدفّق البرقيات":"Telegram flow","أكثر مرسل":"Top sender","مناسبات مختلفة":"Distinct occasions","البرقيات حسب الشهر":"Telegrams by month",
+"تصميم":"Design","إنتاج فيديو":"Video production","تصوير":"Photography","الأخبار":"News","استمارات":"Forms","القوالب":"Templates","كل القوالب":"All templates","فتح القالب":"Open template","خبر":"News","تصريح الرئيس التنفيذي":"CEO statement","تصريح الوزير":"Minister statement","إعلان":"Announcement","منشور":"Post","تصريح":"Statement","فتح في نافذة مستقلة":"Open in new window","أدوات جاهزة لعمل الفريق اليومي":"Ready-made tools for the team's daily work","تصميم":"Design","برقيات":"Telegrams","البرقيات":"Telegrams","برقية":"telegram","اسم المرسل":"Sender","نوع البرقية":"Telegram type","المناسبة":"Occasion","داخلية (البريد الإلكتروني)":"Internal (email)","خارجية (TLG)":"External (TLG)","حسب المناسبة":"By occasion","داخلية وخارجية":"Internal & external","حسب المرسل":"By sender","أحدث البرقيات":"Latest telegrams","آخر البرقيات":"Recent telegrams","البرقيات الخارجية":"External telegrams","تدفّق البرقيات":"Telegram flow","أكثر مرسل":"Top sender","مناسبات مختلفة":"Distinct occasions","البرقيات حسب الشهر":"Telegrams by month",
 "لم يبدأ":"Not started","قيد التنفيذ":"In progress","بانتظار المراجعة":"Awaiting review","معلق":"On hold","مكتمل":"Completed","متوقف":"Stopped",
 "تم استلام الطلب، ولكن لم يتم العمل بعد":"Request received, work not started yet","جاري العمل على التصميم/ التطوير":"Design / development in progress","قيد المراجعة والاعتماد من قبل المسؤولين/ المعنيين":"Under review and approval by the responsible parties","متوقف أو تم تأجيله مؤقتًا بسبب عوامل":"Paused or temporarily postponed due to external factors","تم الانتهاء من الطلب والموافقة عليه وتسليمه":"Request completed, approved and delivered","متوقف نهائيًا أو تم إلغاءه بشكل غير محدد":"Permanently stopped or cancelled",
 "½ - 1 يوم عمل":"½ – 1 working day","2 - 4 أيام عمل":"2 – 4 working days","1 - 2 أسبوع عمل":"1 – 2 working weeks","3 - 4 أسابيع عمل":"3 – 4 working weeks","2 - 3 أشهر عمل":"2 – 3 working months",
@@ -1828,7 +1828,7 @@ function setLang(l){try{localStorage.setItem("lmra-lang",l)}catch(_){}location.r
       <button class="tab" role="tab" id="tab-tasks" data-act="tab" data-v="tasks" type="button">المهام</button>
       <button class="tab" role="tab" id="tab-stats" data-act="tab" data-v="stats" type="button">الإحصائيات</button>
       <button class="tab" role="tab" id="tab-monitor" data-act="tab" data-v="monitor" type="button">الرصد الإعلامي</button>
-      <button class="tab" role="tab" id="tab-tools" data-act="tab" data-v="tools" type="button">الأدوات</button>
+      <button class="tab" role="tab" id="tab-tools" data-act="tab" data-v="tools" type="button">القوالب</button>
     </nav>
   </div>
 </header>
@@ -2156,7 +2156,7 @@ function render(){
 // تسميات الأعمدة لكل خلية — تُستخدم في عرض البطاقات على الجوال والتابلت
 function labelTables(){document.querySelectorAll("table.ttbl,table.mtbl,table.scant").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(th=>th.textContent.trim());
   t.querySelectorAll("tbody tr").forEach(tr=>{const tds=tr.children;if(tds.length!==hs.length)return;[...tds].forEach((td,i)=>{if(hs[i])td.dataset.l=hs[i]})})})}
-const TAB_IC={home:"home",calendar:"cal",tasks:"list",monitor:"news",stats:"chart",tools:"tool"},TAB_SHORT={home:"الرئيسية",calendar:"التقويم",tasks:"المهام",monitor:"الرصد",stats:"الإحصائيات",tools:"الأدوات"};
+const TAB_IC={home:"home",calendar:"cal",tasks:"list",monitor:"news",stats:"chart",tools:"layers"},TAB_SHORT={home:"الرئيسية",calendar:"التقويم",tasks:"المهام",monitor:"الرصد",stats:"الإحصائيات",tools:"القوالب"};
 function themeNow(){const a=document.documentElement.getAttribute("data-theme");if(a)return a;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
 const GA_PRE=[["شفاف",{blur:8,op:.14,sat:1.1,edge:.8}],["مثلّج",{blur:20,op:.40,sat:1.7,edge:.6}],["صلب",{blur:32,op:.86,sat:1,edge:.35}]];
 const GA_TINTS=[["","بدون"],["#ddd6ca","رملي"],["#17325a","كحلي"],["#de2827","أحمر"],["#a8741c","ذهبي"]];
@@ -2648,13 +2648,16 @@ function bdShow(){if(document.querySelector(".bdx"))return;
 function bdClose(){window.__bdClose&&__bdClose()}
 
 /* ---------- الأدوات ---------- */
-const TOOLS=[{k:"templates",n:"مولّد القوالب",d:"قوالب منشورات الهيئة جاهزة: أضف الصورة والنص، واحفظها PNG أو مجموعة شرائح ZIP. يعمل بالكامل داخل المتصفح.",u:"tools/templates/",ic:"img",tag:"تصميم"}];
+const TOOLS=[{k:"news",n:"خبر",d:"صورة أو أكثر مع عنوان رئيسي وعنوان فرعي. أضف عدة صور لتصير شرائح بنفس العنوان، واحفظها PNG أو ZIP.",u:"tools/templates/?t=news",ic:"img",tag:"منشور"},
+ {k:"ceo",n:"تصريح الرئيس التنفيذي",d:"قالب اقتباس لتصريحات الرئيس التنفيذي لسوق العمل بهوية الهيئة.",u:"tools/templates/?t=ceo",ic:"chan",tag:"تصريح"},
+ {k:"minister",n:"تصريح الوزير",d:"قالب اقتباس لتصريحات الوزير بهوية الهيئة.",u:"tools/templates/?t=minister",ic:"chan",tag:"تصريح"},
+ {k:"announce",n:"إعلان",d:"قالب إعلان ثنائي اللغة: مقدمة ونص عربي، ومقدمة ونص إنجليزي.",u:"tools/templates/?t=announce",ic:"news",tag:"إعلان"}];
 function tlFit(fr){if(!fr)return;const fit=()=>{try{const d=fr.contentDocument;if(!d||!d.body)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h&&Math.abs(fr.offsetHeight-h)>2)fr.style.height=h+"px"}catch(e){}};
   fr.addEventListener("load",()=>{fit();try{const d=fr.contentDocument;const ro=new ResizeObserver(fit);ro.observe(d.body);d.querySelectorAll("img").forEach(i=>i.addEventListener("load",fit));fr.contentWindow.addEventListener("resize",fit)}catch(e){}setTimeout(fit,400);setTimeout(fit,1500)});addEventListener("resize",fit)}
 function renderTools(){const el=$("view-tools");const t=TOOLS.find(x=>x.k===S.tool);
   if(t&&el.querySelector('.tl-frame iframe[data-k="'+t.k+'"]'))return; // keep the running tool (and its unsaved work) alive across re-renders
-  if(t){el.innerHTML=`<div class="tl-bar"><button class="btn" type="button" data-act="tool-open" data-v="">${ic("chevR")}كل الأدوات</button><h2 class="tl-t">${ic(t.ic)}${esc(t.n)}</h2><a class="btn" href="${t.u}" target="_blank" rel="noopener">${ic("ext")}فتح في نافذة مستقلة</a></div><div class="tl-frame"><iframe src="${t.u}" title="${esc(t.n)}" loading="eager" allow="clipboard-write; web-share" scrolling="no" data-k="${t.k}"></iframe></div>`;tlFit(el.querySelector(".tl-frame iframe"));return}
-  el.innerHTML=`<div class="view-h"><h2>الأدوات</h2><span class="muted">أدوات جاهزة لعمل الفريق اليومي</span></div><div class="tl-grid">${TOOLS.map(x=>`<button type="button" class="tl-card" data-act="tool-open" data-v="${x.k}"><span class="tl-ic">${ic(x.ic)}</span><span class="tl-tag">${esc(x.tag)}</span><b>${esc(x.n)}</b><span class="tl-d">${esc(x.d)}</span><span class="tl-go">فتح الأداة ${ic("chevL")}</span></button>`).join("")}</div>`}
+  if(t){el.innerHTML=`<div class="tl-bar"><button class="btn" type="button" data-act="tool-open" data-v="">${ic("chevR")}كل القوالب</button><h2 class="tl-t">${ic(t.ic)}${esc(t.n)}</h2><a class="btn" href="${t.u}" target="_blank" rel="noopener">${ic("ext")}فتح في نافذة مستقلة</a></div><div class="tl-frame"><iframe src="${t.u}" title="${esc(t.n)}" loading="eager" allow="clipboard-write; web-share" scrolling="no" data-k="${t.k}"></iframe></div>`;tlFit(el.querySelector(".tl-frame iframe"));return}
+  el.innerHTML=`<div class="view-h"><h2>القوالب</h2><span class="muted">قوالب منشورات الهيئة جاهزة: اختر القالب، أضف الصورة والنص، واحفظ</span></div><div class="tl-grid">${TOOLS.map(x=>`<button type="button" class="tl-card" data-act="tool-open" data-v="${x.k}"><span class="tl-ic">${ic(x.ic)}</span><span class="tl-tag">${esc(x.tag)}</span><b>${esc(x.n)}</b><span class="tl-d">${esc(x.d)}</span><span class="tl-go">فتح القالب ${ic("chevL")}</span></button>`).join("")}</div>`}
 
 function renderHome(){
   const el=$("view-home");const bh=bhNow();const td=bh.date;
