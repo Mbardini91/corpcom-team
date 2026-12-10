@@ -291,7 +291,7 @@ function closureDraw(ctx, t, preview){
     if (clean(t.enGreet)) ep.push({ runs: [[t.enGreet, DARK]], size: 26*f, bold: true, font: "latin", align: "left", dir: "ltr", spacing: 1.36 });
     if (clean(t.enGreet) && clean(t.enBody)) ep.push({ runs: [[" ", DARK]], size: 7*f, dir: "ltr", spacer: true });
     ep.push({ runs: [[t.enBody, DARK]], size: 26*f, bold: true, font: "latin", align: "justify", dir: "ltr", optional: true, spacing: 1.36 });
-    arB = { id: "ar", left, width, top: 268, paras: ap };
+    arB = { id: "ar", left, width, top: 298, paras: ap };
     const La = layoutBlock(ctx, arB);
     const p2 = La.top + La.total + 22;
     enB = { id: "en", left, width, top: p2 + (clean(t.pillEn) ? PILL_H + 14 : 0), paras: ep, pillY: p2 };
@@ -299,7 +299,7 @@ function closureDraw(ctx, t, preview){
     if (Le.top + Le.total <= LIMIT || f <= 0.62) break;
     f -= 0.025;
   }
-  closurePill(ctx, t.pillAr, 206, true);
+  closurePill(ctx, t.pillAr, 236, true);
   drawBlock(ctx, arB, preview);
   closurePill(ctx, t.pillEn, enB.pillY, false);
   drawBlock(ctx, enB, preview);
