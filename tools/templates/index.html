@@ -271,8 +271,10 @@ function closurePill(ctx, label, y, rtl){
   g.addColorStop(0, 'rgba(255,255,255,0.96)'); g.addColorStop(0.6, 'rgba(255,255,255,0.82)'); g.addColorStop(1, 'rgba(255,255,255,0.12)');
   ctx.save(); rrect(ctx, x, y, w, h, h/2); ctx.fillStyle = g; ctx.fill();
   ctx.font = fontStr({ size: 26, bold: true, font: rtl ? null : 'latin' }); ctx.fillStyle = RED;
-  ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(label.replace(/\n/g, ' '), W/2, y + h/2 + (rtl ? 3 : 1)); ctx.restore();
+  ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  const tx = label.replace(/\n/g, ' '), m = ctx.measureText(tx);
+  const asc = m.actualBoundingBoxAscent || 18, desc = m.actualBoundingBoxDescent || 4;
+  ctx.fillText(tx, W/2, y + h/2 + (asc - desc) / 2); ctx.restore();
 }
 function closureLine(ctx, text, x, y, size, color, rtl, align){
   text = clean(text).replace(/\n/g, ' '); if (!text) return;
