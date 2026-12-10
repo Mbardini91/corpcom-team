@@ -27,7 +27,7 @@
   .panel h3 { margin:14px 0 8px; font-size:15px; color:var(--navy); }
   .panel h3:first-child { margin-top:0; }
   label { display:block; font-size:13px; margin:8px 0 4px; color:#4b5563; }
-  textarea, input[type=text], select { width:100%; font:inherit; font-size:15px; padding:8px; border:1px solid var(--line); border-radius:6px; }
+  textarea, input[type=text], input[type=date], select { width:100%; font:inherit; font-size:15px; padding:8px; border:1px solid var(--line); border-radius:6px; }
   textarea { min-height:90px; resize:vertical; }
   textarea[dir=ltr], input[dir=ltr] { text-align:left; }
   .btn { display:inline-block; font:inherit; font-size:14px; padding:8px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; color:inherit; }
@@ -202,6 +202,7 @@ const TEMPLATES = {
       qr: "https://www.lmra.gov.bh/EMS_Web/"
     },
     blocks: () => [],
+    preset: box => closurePresetUI(box),
     custom: (ctx, t, preview) => closureDraw(ctx, t, preview)
   },
   announce: {
@@ -321,6 +322,96 @@ function closureDraw(ctx, t, preview){
   }
   closureLine(ctx, t.emsAr, tx, 1124, 24, DARK, true, ta);
   closureLine(ctx, t.emsEn, tx, 1166, 23, DARK, false, ta);
+}
+// ---- closure announcement: yearly occasions -> ready Arabic/English wording ----
+const OCC = {
+  newyear: { n: "رأس السنة الميلادية", ar: y => `حلول العام الميلادي الجديد ${y.g}`, en: y => `On the occasion of the New Year ${y.g}, we extend our warmest wishes to you.`, wAr: "وكل عام وأنتم بخير.", wEn: "Happy New Year.", fixed: [1, 1], days: 1 },
+  hijri:   { n: "رأس السنة الهجرية", ar: y => `حلول السنة الهجرية الجديدة ${y.h}هـ`, en: y => `On the occasion of the Hijri New Year ${y.h} AH, we extend our warmest wishes to you.`, wAr: "وكل عام وأنتم بخير.", wEn: "Wishing you a blessed Hijri New Year.", hijri: [1, 1], days: 1 },
+  fitr:    { n: "عيد الفطر", ar: () => "حلول عيد الفطر السعيد", en: () => "On the occasion of Eid Al-Fitr, we extend our warmest wishes to you.", wAr: "وعيدكم مبارك، وكل عام وأنتم بخير.", wEn: "Eid Mubarak.", hijri: [10, 1], days: 3 },
+  arafah:  { n: "يوم عرفة", ar: () => "يوم عرفة المبارك", en: () => "On the occasion of Arafat Day, we extend our warmest wishes to you.", wAr: "تقبّل الله منا ومنكم صالح الأعمال.", wEn: "Wishing you a blessed Arafat Day.", hijri: [12, 9], days: 1 },
+  adha:    { n: "عيد الأضحى", ar: () => "حلول عيد الأضحى المبارك", en: () => "On the occasion of Eid Al-Adha, we extend our warmest wishes to you.", wAr: "وعيدكم مبارك، وكل عام وأنتم بخير.", wEn: "Eid Mubarak.", hijri: [12, 10], days: 3 },
+  mawlid:  { n: "المولد النبوي الشريف", ar: () => "ذكرى المولد النبوي الشريف", en: () => "On the occasion of the Prophet's Birthday, we extend our warmest wishes to you.", wAr: "وكل عام وأنتم بخير.", wEn: "Wishing you a blessed occasion.", hijri: [3, 12], days: 1 },
+  labour:  { n: "يوم العمال", ar: () => "يوم العمال العالمي", en: () => "On the occasion of Labour Day, we extend our warmest wishes to you.", wAr: "وكل عام وأنتم بخير.", wEn: "Happy Labour Day.", fixed: [5, 1], days: 1 },
+  national:{ n: "العيد الوطني", ar: () => "احتفالات مملكة البحرين بالعيد الوطني المجيد", en: () => "On the occasion of the Kingdom of Bahrain's National Day celebrations, we extend our warmest congratulations to you.", wAr: "حفظ الله البحرين قيادةً وشعباً، وكل عام وأنتم بخير.", wEn: "Happy National Day.", fixed: [12, 16], days: 2 }
+};
+const AR_WD = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], EN_WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const AR_MO = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], EN_MO = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAY = 864e5;
+const pd = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(Date.UTC(+m[1], m[2]-1, +m[3])) : null; };
+const fd = d => d.toISOString().slice(0, 10);
+const ord = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
+const weekend = d => d.getUTCDay() === 5 || d.getUTCDay() === 6;   // Bahrain: Friday & Saturday
+let HFMT = null;
+function hijriParts(d){
+  if (!HFMT) for (const c of ['islamic-umalqura', 'islamic-civil', 'islamic']) { try { HFMT = new Intl.DateTimeFormat('en-u-ca-' + c + '-nu-latn', { year:'numeric', month:'numeric', day:'numeric', timeZone:'UTC' }); break; } catch(e){} }
+  const o = {}; for (const p of HFMT.formatToParts(d)) if (/year|month|day/.test(p.type)) o[p.type] = parseInt(p.value, 10); return o;
+}
+function today(){ const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+function nextOccurrence(o){
+  const t = today();
+  if (o.fixed) { let d = new Date(Date.UTC(t.getUTCFullYear(), o.fixed[0]-1, o.fixed[1])); if (d < t) d = new Date(Date.UTC(t.getUTCFullYear()+1, o.fixed[0]-1, o.fixed[1])); return d; }
+  for (let i = 0; i < 400; i++) { const d = new Date(+t + i*DAY), h = hijriParts(d); if (h.month === o.hijri[0] && h.day === o.hijri[1]) return d; }
+  return t;
+}
+function nextWorkday(d){ let x = new Date(+d + DAY); while (weekend(x)) x = new Date(+x + DAY); return x; }
+const arDate = (d, yr = true) => `${d.getUTCDate()}\u00A0${AR_MO[d.getUTCMonth()]}${yr ? ' ' + d.getUTCFullYear() : ''}`;
+const enDate = (d, yr = true) => `${ord(d.getUTCDate())}\u00A0${EN_MO[d.getUTCMonth()]}${yr ? ' ' + d.getUTCFullYear() : ''}`;
+function closureWording(key, a, b, r){
+  const o = OCC[key], n = Math.round((b - a) / DAY) + 1, sameY = a.getUTCFullYear() === b.getUTCFullYear(), sameM = sameY && a.getUTCMonth() === b.getUTCMonth();
+  const y = { g: a.getUTCFullYear(), h: hijriParts(a).year };
+  let cAr, cEn;
+  if (n <= 1) { cAr = `يوم ${AR_WD[a.getUTCDay()]} الموافق ${arDate(a)}`; cEn = `on ${EN_WD[a.getUTCDay()]}, ${enDate(a)}`; }
+  else if (n === 2) {
+    cAr = `يومي ${AR_WD[a.getUTCDay()]} و${AR_WD[b.getUTCDay()]} الموافقين ` + (sameM ? `${a.getUTCDate()} و${arDate(b)}` : `${arDate(a, !sameY)} و${arDate(b)}`);
+    cEn = sameM ? `on ${EN_WD[a.getUTCDay()]} and ${EN_WD[b.getUTCDay()]}, ${ord(a.getUTCDate())} and ${enDate(b)}` : `on ${EN_WD[a.getUTCDay()]}, ${enDate(a, !sameY)} and ${EN_WD[b.getUTCDay()]}, ${enDate(b)}`;
+  } else {
+    cAr = `من يوم ${AR_WD[a.getUTCDay()]} الموافق ${arDate(a, !sameY)} إلى يوم ${AR_WD[b.getUTCDay()]} الموافق ${arDate(b)}`;
+    cEn = `from ${EN_WD[a.getUTCDay()]}, ${enDate(a, !sameY)} to ${EN_WD[b.getUTCDay()]}, ${enDate(b)}`;
+  }
+  return {
+    ar: `يسرنا أن نهنئكم بمناسبة ${o.ar(y)}، ونود إفادتكم بأن جميع فروعنا مغلقة ${cAr}، على أن تستأنف عملها يوم ${AR_WD[r.getUTCDay()]} الموافق ${arDate(r)}. ${o.wAr}`,
+    en: `${o.en(y)}\\Please be informed that all our branches will be closed ${cEn.replace(/^on /, 'on ')}, and shall resume operations on ${EN_WD[r.getUTCDay()]}, ${enDate(r)}. ${o.wEn}`
+  };
+}
+const CP = { occ: 'hijri', a: '2026-06-16', b: '2026-06-16', r: '2026-06-17' };
+function closurePresetUI(box){
+  const T = TEMPLATES.closure;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:6px';
+  wrap.innerHTML = `<label for="cOcc" style="margin-top:0">المناسبة</label>
+    <select id="cOcc">${Object.entries(OCC).map(([k, o]) => `<option value="${k}">${o.n}</option>`).join('')}<option value="custom">أخرى (نص حر)</option></select>
+    <div class="two"><div><label for="cA">أول يوم إغلاق</label><input type="date" id="cA"></div><div><label for="cB">آخر يوم إغلاق</label><input type="date" id="cB"></div></div>
+    <label for="cR">يوم استئناف العمل</label><input type="date" id="cR">
+    <div id="cNote" class="hint" style="text-align:right"></div>`;
+  box.appendChild(wrap);
+  const sel = wrap.querySelector('#cOcc'), A = wrap.querySelector('#cA'), B = wrap.querySelector('#cB'), R = wrap.querySelector('#cR'), note = wrap.querySelector('#cNote');
+  sel.value = CP.occ; A.value = CP.a; B.value = CP.b; R.value = CP.r;
+  const apply = () => {
+    CP.occ = sel.value; CP.a = A.value; CP.b = B.value; CP.r = R.value;
+    const on = sel.value !== 'custom'; [A, B, R].forEach(e => e.disabled = !on);
+    if (!on) { note.textContent = 'اكتب نص الإعلان يدوياً في الحقول أدناه.'; return; }
+    const a = pd(A.value), b = pd(B.value) || a, r = pd(R.value);
+    if (!a || !r || b < a || r <= b) { note.textContent = '⚠ تأكد من التواريخ: آخر يوم بعد أول يوم، والاستئناف بعد آخر يوم.'; return; }
+    const o = OCC[sel.value], msgs = [];
+    let allWe = true; for (let d = a; d <= b; d = new Date(+d + DAY)) if (!weekend(d)) allWe = false;
+    if (allWe) msgs.push('⚠ ' + o.n + ' يصادف عطلة نهاية الأسبوع (الجمعة/السبت) في هذا التاريخ، فغالباً لا حاجة لإعلان إغلاق.');
+    if (o.hijri) msgs.push('التاريخ الهجري تقريبي (تقويم أم القرى)، اعتمد التواريخ من التعميم الرسمي.');
+    note.textContent = msgs.join(' ');
+    const w = closureWording(sel.value, a, b, r);
+    T.text.arBody = w.ar; T.text.enBody = w.en;
+    const fa = $('fld_arBody'), fe = $('fld_enBody'); if (fa) fa.value = w.ar; if (fe) fe.value = w.en;
+    draw();
+  };
+  sel.onchange = () => {
+    if (sel.value !== 'custom') {
+      const o = OCC[sel.value], a = nextOccurrence(o), b = new Date(+a + (o.days - 1) * DAY);
+      A.value = fd(a); B.value = fd(b); R.value = fd(nextWorkday(b));
+    }
+    apply();
+  };
+  A.onchange = () => { const a = pd(A.value); if (!a) return; const o = OCC[sel.value], b = new Date(+a + ((o ? o.days : 1) - 1) * DAY); B.value = fd(b); R.value = fd(nextWorkday(b)); apply(); };
+  B.onchange = () => { const b = pd(B.value); if (b) R.value = fd(nextWorkday(b)); apply(); };
+  R.onchange = apply;
 }
 const NEWS_PHOTO = { x: 0, y: E(3148594), w: E(13747750), h: E(6838950) };
 
@@ -705,6 +796,7 @@ window.addEventListener('resize', draw);
 // ================= template switching & fields =================
 function buildFields(){
   const T = TEMPLATES[tplKey], box = $('fields'); box.textContent = '';
+  if (T.preset) T.preset(box);
   for (const f of T.fields) {
     const lab = document.createElement('label'); lab.textContent = f.label; lab.htmlFor = 'fld_' + f.key;
     const el = document.createElement(f.type === 'input' ? 'input' : 'textarea');
