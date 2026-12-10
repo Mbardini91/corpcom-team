@@ -293,7 +293,7 @@ function closureDraw(ctx, t, preview){
     ep.push({ runs: [[t.enBody, DARK]], size: 26*f, bold: true, font: "latin", align: "justify", dir: "ltr", optional: true, spacing: 1.36 });
     arB = { id: "ar", left, width, top: 298, paras: ap };
     const La = layoutBlock(ctx, arB);
-    const p2 = La.top + La.total + 22;
+    const p2 = La.top + La.total + 40;
     enB = { id: "en", left, width, top: p2 + (clean(t.pillEn) ? PILL_H + 14 : 0), paras: ep, pillY: p2 };
     const Le = layoutBlock(ctx, enB);
     if (Le.top + Le.total <= LIMIT || f <= 0.62) break;
