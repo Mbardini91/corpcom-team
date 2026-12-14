@@ -2652,7 +2652,8 @@ const TOOLS=[{k:"news",n:"خبر",d:"صورة أو أكثر مع عنوان رئ
  {k:"ceo",n:"تصريح الرئيس التنفيذي",d:"قالب اقتباس لتصريحات الرئيس التنفيذي لسوق العمل بهوية الهيئة.",u:"tools/templates/?t=ceo",ic:"chan",tag:"تصريح"},
  {k:"minister",n:"تصريح الوزير",d:"قالب اقتباس لتصريحات الوزير بهوية الهيئة.",u:"tools/templates/?t=minister",ic:"chan",tag:"تصريح"},
  {k:"announce",n:"إعلان",d:"قالب إعلان ثنائي اللغة: مقدمة ونص عربي، ومقدمة ونص إنجليزي.",u:"tools/templates/?t=announce",ic:"news",tag:"إعلان"},
- {k:"closure",n:"إعلان غلق الفروع",d:"إعلان إغلاق الفروع في الإجازات الرسمية: نص عربي وإنجليزي، مع سطر الخدمات الإلكترونية ورمز QR. مقاس 1080 × 1350.",u:"tools/templates/?t=closure",ic:"news",tag:"إعلان"}];
+ {k:"closure",n:"إعلان غلق الفروع",d:"إعلان إغلاق الفروع في الإجازات الرسمية: نص عربي وإنجليزي، مع سطر الخدمات الإلكترونية ورمز QR. مقاس 1080 × 1350.",u:"tools/templates/?t=closure",ic:"news",tag:"إعلان"},
+ {k:"nd2026",n:"قالب اليوم الوطني 2026",d:"تغطية احتفالات اليوم الوطني: صورة أو أكثر داخل إطار «أعياد البحرين» مع شعار الهيئة. كل صورة تصبح شريحة.",u:"tools/templates/?t=nd2026",ic:"img",tag:"منشور"}];
 function tlFit(fr){if(!fr)return;const fit=()=>{try{const d=fr.contentDocument;if(!d||!d.body)return;const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h&&Math.abs(fr.offsetHeight-h)>2)fr.style.height=h+"px"}catch(e){}};
   fr.addEventListener("load",()=>{fit();try{const d=fr.contentDocument;const ro=new ResizeObserver(fit);ro.observe(d.body);d.querySelectorAll("img").forEach(i=>i.addEventListener("load",fit));fr.contentWindow.addEventListener("resize",fit)}catch(e){}setTimeout(fit,400);setTimeout(fit,1500)});addEventListener("resize",fit)}
 function renderTools(){const el=$("view-tools");const t=TOOLS.find(x=>x.k===S.tool);
